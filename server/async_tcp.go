@@ -35,7 +35,7 @@ func RunAsyncTCPServer() error {
 	}
 
 	// Bind the IP and the port
-	ip4 := net.ParseIP(config.Host).To4()
+	ip4 := net.ParseIP(config.Host)
 	if err = syscall.Bind(serverFD, &syscall.SockaddrInet4{
 		Port: config.Port,
 		Addr: [4]byte{ip4[0], ip4[1], ip4[2], ip4[3]},
@@ -98,7 +98,7 @@ func RunAsyncTCPServer() error {
 				// increase the number of concurrent clients count
 				con_clients++
 				log.Println("client connected, concurrent clients:", con_clients)
-				syscall.SetNonblock(fd, true)
+				syscall.SetNonblock(serverFD, true)
 
 				// add this new TCP connection to be monitored
 				var socketClientEvent syscall.Kevent_t = syscall.Kevent_t{
